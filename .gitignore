@@ -1,0 +1,12 @@
+# Spatia
+*.a
+*.exe
+*.o
+*.out
+bin
+data
+lib
+models
+obj
+results
+tmp

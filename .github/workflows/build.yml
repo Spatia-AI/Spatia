@@ -1,0 +1,50 @@
+# Builds the library, the programs of tools/ and the window of desktop/. The programs are not run
+#
+#   Windows (MSYS2)   clang (CLANG64)   OpenMP   wv2
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    name: CLANG64 wv2
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      # desktop/Makefile looks for Spatia-desktop in the folder next to Spatia
+      - uses: actions/checkout@v7
+        with:
+          path: Spatia
+
+      - uses: actions/checkout@v7
+        with:
+          repository: Spatia-AI/Spatia-desktop
+          path: Spatia-desktop
+
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: CLANG64
+          update: true
+          install: make
+          pacboy: >-
+            clang:p lld:p llvm-tools:p llvm-openmp:p webview2-loader:p
+
+      - name: Build Spatia-desktop
+        run: |
+          set -e
+          make -C Spatia-desktop
+
+      - name: Build the library and the programs
+        run: |
+          set -e
+          make -C Spatia THREADS=1
+
+      - name: Build the window
+        run: |
+          set -e
+          make -C Spatia/desktop

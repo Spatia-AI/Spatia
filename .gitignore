@@ -1,0 +1,17 @@
+# Spatia
+*.a
+*.exe
+*.o
+*.out
+bin
+data/*
+!data/README.md
+lib
+models/*
+!models/README.md
+obj
+release
+results
+tmp
+
+releases.sh

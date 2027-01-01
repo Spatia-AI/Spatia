@@ -1,0 +1,4 @@
+/* The icon of the program. It has number 1, because the icon with this number is
+ * loaded for the window by Spatia-desktop.
+ */
+1 ICON "spatia.ico"
